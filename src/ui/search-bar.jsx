@@ -11,6 +11,7 @@ export function SearchBar({
   onChange,
   className,
   onClear,
+  "aria-label": ariaLabel,
 }) {
   const handleClear = () => {
     if (onClear) {
@@ -25,14 +26,20 @@ export function SearchBar({
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
       <Input
         placeholder={placeholder}
+        aria-label={ariaLabel || placeholder}
         value={value}
         onChange={onChange}
-        className="!pl-9 !pr-4 !py-1.5 bg-surface-subtle border-border text-foreground text-sm placeholder:text-text-secondary focus-visible:ring-0 focus-visible:border-border-strong"
+        className={cn(
+          "!pl-9 !pr-4 !py-1.5 bg-surface-subtle border-border text-foreground text-sm placeholder:text-text-secondary focus-visible:ring-0 focus-visible:border-ring",
+          value && "!pr-9",
+        )}
       />
       {value && value.length > 0 && (
         <button
+          type="button"
+          aria-label="Clear search"
           onClick={handleClear}
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary hover:text-foreground transition-colors"
+          className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-sm text-text-secondary outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="w-4 h-4" />
         </button>

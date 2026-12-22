@@ -92,6 +92,7 @@ export function SegmentedTabs({
             size="sm"
             data-tab
             data-active={isActive}
+            aria-pressed={isActive}
             onClick={() => onChange?.(item.value)}
             className={cn(
               "relative inline-flex h-8 min-w-max flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-[color,background-color,transform]",
