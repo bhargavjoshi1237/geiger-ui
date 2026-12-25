@@ -19,7 +19,6 @@ const MORE_PRODUCTS = [
   ["Geiger Campaign", "/campaign"],
   ["Geiger Pods", "/pods"],
   ["Geiger Comms", "/comms"],
-  ["Geiger Docs", "/docs"],
   ["Geiger Property", "/property"],
 ];
 
