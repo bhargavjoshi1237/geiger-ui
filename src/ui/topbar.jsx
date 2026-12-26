@@ -76,7 +76,7 @@ export function Topbar({
         <a
           href={homeHref}
           aria-label="Home"
-          className="hidden w-8 h-8 rounded items-center justify-center shrink-0 md:flex md:-ml-1.5 hover:bg-surface-active transition-colors"
+          className="hidden w-8 h-8 rounded items-center justify-center shrink-0 md:flex md:-ml-1.5"
         >
           <img
             src={logoSrc}
