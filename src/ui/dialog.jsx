@@ -46,6 +46,7 @@ function DialogOverlay({
   );
 }
 
+// Never taller than the window: a long dialog scrolls inside itself unless it sets its own max height or overflow.
 // `showClose` is the older alias for `showCloseButton`; both are honoured.
 function DialogContent({
   className,
@@ -61,7 +62,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 rounded-2xl border border-border bg-surface-subtle p-6 text-foreground shadow-2xl shadow-black/40 duration-200 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-x-hidden overflow-y-auto overscroll-contain -translate-x-1/2 -translate-y-1/2 gap-5 rounded-2xl border border-border bg-surface-subtle p-6 text-foreground shadow-2xl shadow-black/40 duration-200 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           className
         )}
         {...props}>
